@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap');
+
+/* ─── Dark Theme (default) ─────────────────────────────────── */
+:root,
+[data-theme="dark"] {
+  --bg-darker: #090a0c;
+  --bg-main: #0d0f12;
+  --bg-card: rgba(255, 255, 255, 0.04);
+  --bg-nav: #0b0d0f;
+
+  --accent: #1eb8a5;
+  --accent-subtle: rgba(30, 184, 165, 0.1);
+  --text-main: #e2e8f0;
+  --text-muted: #94a3b8;
+  --danger: #ef4444;
+
+  --border-light: rgba(255, 255, 255, 0.08);
+  --border-active: rgba(30, 184, 165, 0.3);
+
+  --trans-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  color-scheme: dark;
+}
+
+/* ─── Light Theme ──────────────────────────────────────────── */
+[data-theme="light"] {
+  --bg-darker: #f1f3f5;
+  --bg-main: #f8f9fa;
+  --bg-card: rgba(0, 0, 0, 0.03);
+  --bg-nav: #ffffff;
+
+  --accent: #137d70;
+  --accent-subtle: rgba(30, 184, 165, 0.08);
+  --text-main: #1a1d23;
+  --text-muted: #6b7280;
+  --danger: #dc2626;
+
+  --border-light: rgba(0, 0, 0, 0.08);
+  --border-active: rgba(30, 184, 165, 0.3);
+
+  color-scheme: light;
+}
+
+/* ─── Theme transitions (targeted to avoid wave effect) ────── */
+
+/* Layout containers — background + border fade */
+body,
+.container,
+.topbar,
+.topbar-brand,
+.topbar-nav,
+.MainPg,
+.PageContainer,
+.AppPg,
+.onboarding-overlay,
+.onboarding-card {
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Text elements — color fade */
+h1, h2, h3, p, label, span, a,
+.welcome-title,
+.welcome-subtitle,
+.welcome-desc,
+.step-title,
+.tool-info h3,
+.tour-info h3,
+.tour-info p,
+.help-info h3,
+.help-info p,
+.final-desc,
+.loading-container,
+.empty-state,
+.empty-state h3,
+.empty-state p,
+.profile-row-name h3,
+.error-banner {
+  transition: color 0.3s ease;
+}
+
+/* Interactive elements — full theme property transition */
+button, input, textarea, select,
+.btn, .btn-submit, .btn-detect, .btn-refresh,
+.btn-start, .btn-edit, .btn-remove,
+.btn-header-export, .btn-header-import, .btn-stop-all,
+.btn-ob-primary, .btn-ob-secondary, .btn-ob-back,
+.theme-toggle-btn,
+.tool-badge,
+.checkbox-card,
+.tool-card, .help-card, .tour-item,
+.windhawk-mod-item,
+.profile-row,
+.footer-skip,
+.topbar-controls button {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+body, html {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: 'Lexend', sans-serif;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--border-light);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--accent);
+}
+
+/* Base Styles */
+h1, h2, h3 {
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* Loader */
+.loader {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--border-light);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

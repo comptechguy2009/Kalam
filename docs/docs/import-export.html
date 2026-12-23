@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>html{background:#0d0f12;color:#e2e8f0}</style>
+  <title>Import / Export — Kalam Documentation</title>
+  <meta name="description" content="Share and backup your Kalam profiles with import and export." />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="icon" type="image/png" href="../kalam-icon.png" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+</head>
+<body>
+
+  <nav class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="../index.html" class="nav__logo"><img src="../kalam-icon.png" alt="" class="nav__logo-icon">Kalam</a>
+      <ul class="nav__links" id="navLinks">
+        <li><a href="../index.html#features" class="nav__link">Supported Tools</a></li>
+        <li><a href="../index.html#download" class="nav__link">Download</a></li>
+        <li>
+          <a href="https://github.com/Comp-Tech-Guy/Kalam" target="_blank" rel="noopener" class="nav__link nav__link--icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            GitHub
+          </a>
+        </li>
+        <li class="nav__item--right"><a href="index.html" class="nav__cta">Docs</a></li>
+      </ul>
+      <button class="nav__hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div id="app-content">
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <aside class="docs-sidebar docs-sidebar--mobile" id="mobileSidebar">
+    <nav class="docs-sidebar__nav">
+      <div class="docs-sidebar__group"><div class="docs-sidebar__section">User Guide</div>
+        <div class="docs-sidebar__links">
+          <a href="getting-started.html" class="docs-sidebar__link">Getting Started</a>
+          <a href="profiles.html" class="docs-sidebar__link">Profiles</a>
+          <a href="settings.html" class="docs-sidebar__link">Settings</a>
+          <a href="import-export.html" class="docs-sidebar__link docs-sidebar__link--active">Import / Export</a>
+          <a href="tools-reference.html" class="docs-sidebar__link">Tools Reference</a>
+          <a href="troubleshooting.html" class="docs-sidebar__link">Troubleshooting</a>
+          <a href="ahk.html" class="docs-sidebar__link">AHK Integration</a>
+        </div>
+      </div>
+      <div class="docs-sidebar__group"><div class="docs-sidebar__section">Developer</div>
+        <div class="docs-sidebar__links">
+          <a href="architecture.html" class="docs-sidebar__link">Architecture</a>
+          <a href="setup.html" class="docs-sidebar__link">Setup & Build</a>
+          <a href="frontend.html" class="docs-sidebar__link">Frontend</a>
+          <a href="sidecar.html" class="docs-sidebar__link">Python Sidecar</a>
+          <a href="auto-update.html" class="docs-sidebar__link">Auto-Update & CI</a>
+        </div>
+      </div>
+    </nav>
+  </aside>
+
+  <div class="docs-layout">
+    <aside class="docs-sidebar">
+      <nav class="docs-sidebar__nav">
+        <div class="docs-sidebar__group"><div class="docs-sidebar__section">User Guide</div>
+          <div class="docs-sidebar__links">
+            <a href="getting-started.html" class="docs-sidebar__link">Getting Started</a>
+            <a href="profiles.html" class="docs-sidebar__link">Profiles</a>
+            <a href="settings.html" class="docs-sidebar__link">Settings</a>
+            <a href="import-export.html" class="docs-sidebar__link docs-sidebar__link--active">Import / Export</a>
+            <a href="tools-reference.html" class="docs-sidebar__link">Tools Reference</a>
+            <a href="troubleshooting.html" class="docs-sidebar__link">Troubleshooting</a>
+            <a href="ahk.html" class="docs-sidebar__link">AHK Integration</a>
+          </div>
+        </div>
+        <div class="docs-sidebar__group"><div class="docs-sidebar__section">Developer</div>
+          <div class="docs-sidebar__links">
+            <a href="architecture.html" class="docs-sidebar__link">Architecture</a>
+            <a href="setup.html" class="docs-sidebar__link">Setup & Build</a>
+            <a href="frontend.html" class="docs-sidebar__link">Frontend</a>
+            <a href="sidecar.html" class="docs-sidebar__link">Python Sidecar</a>
+            <a href="auto-update.html" class="docs-sidebar__link">Auto-Update & CI</a>
+          </div>
+        </div>
+      </nav>
+    </aside>
+    <main class="docs-content">
+      <h1>Import / Export</h1>
+
+      <h2>Overview</h2>
+      <p>Kalam lets you export profiles as JSON files and import them on another machine or after a fresh install. This is useful for backing up your configurations or sharing setups with others.</p>
+
+      <h2>Exporting Profiles</h2>
+
+      <h3>From the Dashboard</h3>
+      <p>Click the <strong>Export</strong> button (download icon) in the top-right corner of the Dashboard.</p>
+
+      <h3>Export Options</h3>
+      <p>A modal opens with two options:</p>
+      <ul>
+        <li><strong>Export single profile</strong> — Select a specific profile from the dropdown. A preview shows which tools are configured in that profile (badge icons for Rainmeter, YASB, GlazeWM, Zebar, Windhawk, Wallpaper).</li>
+        <li><strong>Export all profiles</strong> — Exports every profile in one file.</li>
+      </ul>
+      <p>Click <strong>Export</strong> and choose where to save the <code>.json</code> file.</p>
+
+      <h3>Export File Format</h3>
+      <p>The exported JSON contains the profile data including:</p>
+      <ul>
+        <li>Profile name and ID</li>
+        <li>All tool configurations (YAML, CSS, JSON content)</li>
+        <li>Wallpaper path</li>
+        <li>Windhawk mod states and settings</li>
+      </ul>
+
+      <h2>Importing Profiles</h2>
+
+      <h3>From the Dashboard</h3>
+      <p>Click the <strong>Import</strong> button (upload icon) in the top-right corner of the Dashboard.</p>
+
+      <h3>Import Options</h3>
+      <p>A modal opens with two options:</p>
+      <ul>
+        <li><strong>Import single profile</strong> — The JSON file should contain a single profile object with a <code>Name</code> (or <code>name</code>) field. A new ID is automatically assigned to avoid conflicts.</li>
+        <li><strong>Import all profiles</strong> — The JSON file should contain either a <code>{ "profiles": [...] }</code> object or a raw array of profiles. Duplicate IDs are automatically reassigned.</li>
+      </ul>
+      <p>Click <strong>Import</strong> and select the <code>.json</code> file to import.</p>
+
+      <h3>After Import</h3>
+      <p>Imported profiles appear immediately on the Dashboard. You can edit them to adjust paths or settings for your machine.</p>
+
+      <h2>Use Cases</h2>
+      <ul>
+        <li><strong>Backup</strong> — Export all profiles regularly to protect against data loss</li>
+        <li><strong>Migration</strong> — Export from one machine, import on another</li>
+        <li><strong>Sharing</strong> — Send a profile JSON to a friend (they'll need to adjust paths in Settings)</li>
+      </ul>
+    </main>
+  </div>
+
+  </div>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <p class="footer__text">&copy; 2026 Kalam &mdash; MIT License</p>
+      <ul class="footer__links">
+        <li><a href="https://github.com/Comp-Tech-Guy/Kalam" target="_blank" rel="noopener" class="footer__link">GitHub</a></li>
+        <li><a href="index.html" class="footer__link">Documentation</a></li>
+        <li><span class="footer__text">v0.1.0</span></li>
+      </ul>
+      <p class="footer__text">Built with Tauri + React + Python</p>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+</body>
+</html>

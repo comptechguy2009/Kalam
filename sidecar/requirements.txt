@@ -1,0 +1,4 @@
+pyinstaller
+psutil
+pyyaml
+pyvda

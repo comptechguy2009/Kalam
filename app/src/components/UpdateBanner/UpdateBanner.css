@@ -1,0 +1,144 @@
+.update-banner-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 100;
+}
+
+.update-banner {
+  background: var(--bg-nav);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 12px 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  max-width: 400px;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.update-banner--exit {
+  transform: translateX(30px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.update-banner-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 2px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--trans-smooth);
+}
+
+.update-banner-close:hover {
+  color: var(--text-main);
+  background: var(--bg-card);
+}
+
+@keyframes bannerIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.update-banner-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.update-banner-content svg {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.update-banner-spin {
+  animation: updateBannerSpin 1s linear infinite;
+}
+
+@keyframes updateBannerSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.update-banner-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.update-banner-text strong {
+  font-size: 0.8rem;
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.update-banner-text span {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.update-btn {
+  appearance: none;
+  border: none;
+  padding: 5px 12px;
+  border-radius: 4px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+  transition: var(--trans-smooth);
+  flex-shrink: 0;
+}
+
+.update-btn-primary {
+  background: var(--accent);
+  color: var(--bg-darker);
+}
+
+.update-btn-primary:hover {
+  opacity: 0.85;
+}
+
+.update-btn-dismiss {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border-light);
+}
+
+.update-btn-dismiss:hover {
+  color: var(--text-main);
+  background: var(--bg-card);
+}
+
+.update-progress-bar {
+  flex: 0 0 100%;
+  height: 4px;
+  background: var(--border-light);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 2px;
+}
+
+.update-progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: width 0.2s ease;
+}

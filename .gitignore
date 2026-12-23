@@ -1,0 +1,47 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+# Python
+__pycache__/
+*.pyc
+sidecar/build/
+sidecar/dist/
+
+# Sidecar binaries (must be built locally or from CI)
+app/src-tauri/binaries/
+
+# Temp test files
+sidecar/test_*.py
+
+# OS files
+Thumbs.db
+
+# Project context/scratch (not checked in)
+opencode.md
+plans.md
+v1-plan.md
+codebase-map.md
+
+# Release notes (sent manually with the GitHub release, not tracked)
+release.md

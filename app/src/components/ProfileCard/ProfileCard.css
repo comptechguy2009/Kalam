@@ -1,0 +1,222 @@
+/* ─── Profile List ─────────────────────────────────────────── */
+.profile-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+/* ─── Profile Row ──────────────────────────────────────────── */
+.profile-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 18px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    transition: var(--trans-smooth);
+    position: relative;
+}
+
+.profile-row:hover {
+    background: var(--bg-card);
+    border-color: var(--border-light);
+}
+
+/* Name column */
+.profile-row-name {
+    min-width: 160px;
+    max-width: 240px;
+    flex-shrink: 0;
+}
+
+.profile-row-name h3 {
+    margin: 0;
+    color: var(--text-main);
+    font-weight: 500;
+    font-size: 0.92rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Tool badges column */
+.profile-row-tools {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    min-width: 0;
+}
+
+.tool-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: -0.01em;
+}
+
+.tool-badge-icon {
+    font-size: 0.75rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+}
+
+.tool-badge-icon svg {
+    display: block;
+    flex-shrink: 0;
+}
+
+/* Actions column */
+.profile-row-actions {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.profile-row-error {
+    color: var(--danger);
+    font-size: 0.78rem;
+    margin-left: 8px;
+}
+
+.profile-row-notice {
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    margin-left: 8px;
+}
+
+/* ─── Buttons ──────────────────────────────────────────────── */
+.btn {
+    font-family: inherit;
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 500;
+    border: 1px solid transparent;
+    transition: var(--trans-smooth);
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.btn svg {
+    flex-shrink: 0;
+}
+
+.btn-start {
+    background: var(--accent);
+    color: var(--bg-darker);
+    gap: 7px;
+}
+
+.btn-start:hover {
+    opacity: 0.85;
+}
+
+.btn-start:active {
+    opacity: 1;
+}
+
+.btn-edit {
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border-light);
+}
+
+.btn-edit:hover {
+    color: var(--text-main);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+[data-theme="light"] .btn-edit:hover {
+    border-color: rgba(0, 0, 0, 0.15);
+}
+
+.btn-remove {
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border-light);
+}
+
+.btn-remove:hover {
+    background: rgba(239, 68, 68, 0.08);
+    color: var(--danger);
+    border-color: rgba(239, 68, 68, 0.2);
+}
+
+/* ─── Responsive ───────────────────────────────────────────── */
+@media (max-width: 700px) {
+  .profile-row {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .profile-row-name {
+    min-width: 0;
+    max-width: none;
+    flex-basis: 100%;
+  }
+
+  .profile-row-tools {
+    flex-basis: 100%;
+  }
+
+  .profile-row-actions {
+    flex-basis: 100%;
+  }
+
+  .btn {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+/* ─── Loading / Empty States ──────────────────────────────── */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 40px;
+    color: var(--text-muted);
+    text-align: center;
+    border: 1px dashed var(--border-light);
+    border-radius: 8px;
+    background: var(--bg-card);
+}
+
+.empty-state h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 6px;
+}
+
+.empty-state p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    max-width: 320px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 80px;
+    color: var(--text-muted);
+}
